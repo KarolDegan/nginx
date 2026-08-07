@@ -4,14 +4,14 @@ services:
     ports:
       - "9000:9000"
     volumes:
-      - "C:/Users/x503075/Desktop/Projetos/ngnix:/var/www/html"
+      - "./ngnix:/var/www/html"
 
   web-server:
     image: nginx:latest
     ports:
       - "8080:8080"
     volumes:
-      - "C:/Users/x503075/Desktop/Projetos/ngnix:/var/www/html"
+      - "./ngnix:/var/www/html"
       - "./nginx:/etc/nginx/conf.d"
     depends_on:
       - php
